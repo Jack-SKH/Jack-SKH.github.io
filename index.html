@@ -8,28 +8,29 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy:   #0f172a;
-      --teal:   #0891b2;
-      --teal-d: #0e7490;
-      --green:  #0f766e;
-      --orange: #f97316;
-      --bg:     #f1f5f9;
-      --card:   #ffffff;
-      --text:   #0f172a;
-      --muted:  #64748b;
-      --border: #e2e8f0;
+      --color-background-primary:   #ffffff;
+      --color-background-secondary: #f8fafc;
+      --color-background-success:   #f0fdf4;
+      --color-text-primary:   #0f172a;
+      --color-text-secondary: #64748b;
+      --color-text-success:   #166534;
+      --color-border-primary:   #94a3b8;
+      --color-border-tertiary:  #e2e8f0;
+      --color-border-success:   #86efac;
+      --border-radius-md: 6px;
+      --border-radius-lg: 10px;
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: #f1f5f9;
+      color: var(--color-text-primary);
       transition: background-color 0.4s ease;
     }
 
-    /* ── HEADER ── */
+    /* ── SITE HEADER ── */
     .site-header {
-      background: var(--navy);
+      background: #0f172a;
       padding: 0.9rem 2rem;
       display: flex;
       justify-content: space-between;
@@ -38,8 +39,8 @@
       top: 0;
       z-index: 50;
     }
-    .site-title { color: #e2e8f0; font-size: 1rem; font-weight: 600; letter-spacing: 0.01em; }
-    .color-btn {
+    .site-title { color: #e2e8f0; font-size: 1rem; font-weight: 600; }
+    .hdr-btn {
       padding: 0.35rem 0.9rem;
       background: rgba(255,255,255,0.1);
       color: #cbd5e1;
@@ -47,581 +48,617 @@
       border-radius: 6px;
       cursor: pointer;
       font-size: 0.8rem;
+      font-family: inherit;
       transition: background 0.15s;
     }
-    .color-btn:hover { background: rgba(255,255,255,0.18); }
+    .hdr-btn:hover { background: rgba(255,255,255,0.18); }
 
-    /* ── HERO ── */
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0891b2 100%);
-      padding: 4rem 1.5rem 3.5rem;
-      text-align: center;
-      color: white;
+    /* ── APP ROOT ── */
+    #te-root {
+      max-width: 680px;
+      margin: 2rem auto;
+      padding: 0 1rem 3rem;
     }
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.25rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.6rem;
+
+    /* ── COMPONENT BASE STYLES ── */
+    #te-root button {
+      cursor: pointer;
+      border-radius: var(--border-radius-md);
+      font-family: inherit;
+      color: var(--color-text-primary);
+      background: transparent;
+      border: 0.5px solid var(--color-border-tertiary);
+      padding: 5px 12px;
+      font-size: 12px;
+      line-height: 1.4;
+      transition: background 0.1s, border-color 0.1s;
     }
-    .hero p { font-size: 1.05rem; color: #94a3b8; margin-bottom: 2rem; }
-    .search-wrap { max-width: 460px; margin: 0 auto; position: relative; }
-    .search-wrap input {
-      width: 100%;
-      padding: 0.85rem 1.25rem 0.85rem 2.9rem;
-      border-radius: 50px;
-      border: none;
-      font-size: 1rem;
+    #te-root button:hover { background: var(--color-background-secondary); }
+
+    #te-root input[type="text"],
+    #te-root input[type="email"] {
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-md);
+      padding: 8px 12px;
+      font-family: inherit;
+      color: var(--color-text-primary);
+      background: var(--color-background-primary);
       outline: none;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.35);
-      color: var(--text);
+      font-size: 14px;
     }
-    .search-icon {
-      position: absolute; left: 1rem; top: 50%;
-      transform: translateY(-50%); font-size: 1rem; pointer-events: none;
+    #te-root input[type="text"]:focus,
+    #te-root input[type="email"]:focus {
+      border-color: var(--color-border-primary);
     }
+    #te-root input[type="email"] { font-size: 13px; }
 
-    /* ── FILTERS ── */
-    .filters {
-      display: flex; gap: 0.5rem;
-      padding: 1.5rem 2rem 0.5rem;
-      overflow-x: auto;
-      max-width: 1200px; margin: 0 auto;
-    }
-    .filter-btn {
-      padding: 0.4rem 1.15rem;
-      border-radius: 50px;
-      border: 1.5px solid var(--border);
-      background: white;
+    #te-root select {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      color: var(--color-text-primary);
+      outline: none;
+      font-size: 13px;
+      width: 100%;
       cursor: pointer;
-      font-size: 0.85rem; font-weight: 500;
-      white-space: nowrap;
-      transition: all 0.15s;
-      color: var(--muted);
     }
-    .filter-btn.active, .filter-btn:hover {
-      border-color: var(--teal); background: var(--teal); color: white;
-    }
-
-    /* ── GRID ── */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 1.25rem;
-      padding: 1.25rem 2rem 3rem;
-      max-width: 1200px; margin: 0 auto;
-    }
-
-    /* ── CARD ── */
-    .card {
-      background: white;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      border: 1px solid var(--border);
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.11); }
-    .card-thumb {
-      height: 110px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 3.25rem;
-    }
-    .card-body { padding: 1rem 1.2rem 1.3rem; }
-    .card-location {
-      font-size: 0.7rem; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.2rem;
-    }
-    .card-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; }
-    .card-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.75rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.8rem; }
-    .tag {
-      font-size: 0.68rem; padding: 0.18rem 0.55rem;
-      border-radius: 50px; background: #f1f5f9; color: var(--muted); font-weight: 500;
-    }
-    .card-sweet { font-size: 0.72rem; color: var(--green); font-weight: 600; }
-    .card-sweet-label { display: block; margin-bottom: 4px; }
-    .sweet-pill {
-      display: inline-block; background: #ccfbf1; color: var(--green);
-      padding: 0.15rem 0.5rem; border-radius: 4px; margin: 2px 2px 0 0;
-      font-weight: 600;
-    }
-
-    /* ── MODAL ── */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,0.55); z-index: 200;
-      overflow-y: auto; padding: 1.5rem 1rem;
-      backdrop-filter: blur(2px);
-    }
-    .modal-overlay.open { display: block; }
-    .modal {
-      background: white; border-radius: 20px;
-      max-width: 740px; margin: 0 auto;
-      overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.3);
-    }
-    .modal-header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0891b2 100%);
-      padding: 2rem 2rem 1.75rem;
-      color: white; position: relative;
-      display: flex; align-items: flex-start; gap: 1.25rem;
-    }
-    .modal-emoji { font-size: 3.5rem; flex-shrink: 0; }
-    .modal-title { font-size: 1.85rem; font-weight: 800; line-height: 1.1; }
-    .modal-sub { color: #94a3b8; font-size: 0.9rem; margin-top: 0.3rem; }
-    .modal-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
-    .modal-tag {
-      background: rgba(255,255,255,0.12); color: #e2e8f0;
-      font-size: 0.7rem; padding: 0.18rem 0.55rem;
-      border-radius: 50px; font-weight: 500;
-    }
-    .modal-close {
-      position: absolute; right: 1.1rem; top: 1.1rem;
-      background: rgba(255,255,255,0.12); border: none; color: white;
-      width: 2rem; height: 2rem; border-radius: 50%;
-      cursor: pointer; font-size: 0.9rem; display: flex;
-      align-items: center; justify-content: center; transition: background 0.15s;
-    }
-    .modal-close:hover { background: rgba(255,255,255,0.22); }
-    .modal-body { padding: 1.75rem; }
-
-    .section-label {
-      font-size: 0.68rem; text-transform: uppercase;
-      letter-spacing: 0.1em; color: var(--muted);
-      font-weight: 700; margin-bottom: 0.65rem;
-    }
-
-    /* Sweet spot box */
-    .sweet-box {
-      background: #f0fdfa; border: 1.5px solid #99f6e4;
-      border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 1.75rem;
-    }
-    .sweet-box h3 { font-size: 0.95rem; font-weight: 700; color: var(--green); margin-bottom: 0.65rem; }
-    .sweet-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.6rem; }
-    .sweet-badge {
-      background: var(--green); color: white;
-      padding: 0.28rem 0.85rem; border-radius: 50px;
-      font-size: 0.78rem; font-weight: 600;
-    }
-    .sweet-note { font-size: 0.82rem; color: #0f766e; line-height: 1.5; }
-
-    .warn-box {
-      background: #fefce8; border: 1.5px solid #fef08a;
-      border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 1.75rem;
-    }
-    .warn-box h3 { font-size: 0.95rem; font-weight: 700; color: #a16207; margin-bottom: 0.4rem; }
-    .warn-box p { font-size: 0.82rem; color: #a16207; line-height: 1.5; }
-
-    /* Temperature bar chart */
-    .temp-chart {
-      display: flex; align-items: flex-end; gap: 3px;
-      height: 110px; margin-bottom: 4px;
-    }
-    .bar-col {
-      flex: 1; display: flex; flex-direction: column;
-      align-items: center; height: 100%; justify-content: flex-end;
-    }
-    .bar-val { font-size: 0.52rem; color: var(--muted); margin-bottom: 2px; font-weight: 600; }
-    .bar {
-      width: 100%; border-radius: 3px 3px 0 0; min-height: 4px;
-      position: relative; transition: opacity 0.15s;
-    }
-    .bar.is-sweet { box-shadow: 0 0 0 2px var(--green); }
-
-    /* Shared row layout for price / rain */
-    .month-row { display: flex; gap: 3px; margin-top: 0.6rem; }
-    .month-cell {
-      flex: 1; display: flex; flex-direction: column;
-      align-items: center; gap: 1px;
-    }
-    .month-abbr {
-      flex: 1; text-align: center;
-      font-size: 0.58rem; color: var(--muted); font-weight: 500;
-    }
-    .price-label {
-      font-size: 0.58rem; font-weight: 700; color: var(--orange);
-      letter-spacing: -0.03em;
-    }
-    .price-label.is-sweet { color: var(--green); }
-    .rain-icon { font-size: 0.7rem; }
-
-    /* Legend */
-    .legend {
-      display: flex; flex-wrap: wrap; gap: 0.6rem 1rem;
-      margin-top: 0.85rem; padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-    }
-    .legend-item { display: flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; color: var(--muted); }
-    .legend-swatch { width: 11px; height: 11px; border-radius: 2px; flex-shrink: 0; }
-    .legend-sweet { width: 11px; height: 11px; border-radius: 2px; background: #e2e8f0; box-shadow: 0 0 0 2px var(--green); flex-shrink: 0; }
-
-    /* No results */
-    .no-results {
-      grid-column: 1 / -1; text-align: center;
-      padding: 3.5rem; color: var(--muted); font-size: 1rem;
-    }
-
-    @media (max-width: 600px) {
-      .hero { padding: 2.5rem 1rem 2.5rem; }
-      .grid { padding: 1rem 1rem 2rem; }
-      .filters { padding: 1rem 1rem 0.5rem; }
-      .modal-body { padding: 1.25rem; }
-      .modal-header { padding: 1.5rem 1.25rem; }
-      .modal-emoji { font-size: 2.5rem; }
-      .modal-title { font-size: 1.5rem; }
-    }
+    #te-root input[type="range"] { cursor: pointer; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header class="site-header">
     <span class="site-title">✈ Jack's Sandbox</span>
-    <button class="color-btn" onclick="changeColor()">Change Background</button>
+    <button class="hdr-btn" onclick="changeColor()">Change Background</button>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <h1>Travel Explorer</h1>
-    <p>Discover the best time to visit any destination — by weather, price &amp; vibe</p>
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input id="searchInput" type="text" placeholder="Search destinations, regions, or vibes…" oninput="renderCards()">
-    </div>
-  </section>
-
-  <!-- Region filters -->
-  <div class="filters">
-    <button class="filter-btn active" data-region="All"      onclick="setFilter(this)">All</button>
-    <button class="filter-btn"        data-region="Asia"     onclick="setFilter(this)">Asia</button>
-    <button class="filter-btn"        data-region="Europe"   onclick="setFilter(this)">Europe</button>
-    <button class="filter-btn"        data-region="Americas" onclick="setFilter(this)">Americas</button>
-    <button class="filter-btn"        data-region="Africa"   onclick="setFilter(this)">Africa</button>
-    <button class="filter-btn"        data-region="Oceania"  onclick="setFilter(this)">Oceania</button>
-  </div>
-
-  <!-- Card grid -->
-  <div class="grid" id="cardGrid"></div>
-
-  <!-- Detail modal -->
-  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
-    <div class="modal" id="modal">
-      <div class="modal-header">
-        <div class="modal-emoji" id="modalEmoji"></div>
-        <div>
-          <div class="modal-title" id="modalName"></div>
-          <div class="modal-sub"  id="modalSub"></div>
-          <div class="modal-tags" id="modalTags"></div>
-        </div>
-        <button class="modal-close" onclick="closeModal()">✕</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
+  <div id="te-root"></div>
 
   <script>
-    // ── DATA ──────────────────────────────────────────────────────────────────
-    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    // ── DATA ─────────────────────────────────────────────────────────────────
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-    // Gradient backgrounds for card thumbnails (one per destination)
-    const GRADIENTS = [
-      'linear-gradient(135deg,#1e3a5f,#0891b2)',
-      'linear-gradient(135deg,#3b0764,#9333ea)',
-      'linear-gradient(135deg,#7f1d1d,#dc2626)',
-      'linear-gradient(135deg,#0c4a6e,#06b6d4)',
-      'linear-gradient(135deg,#713f12,#f59e0b)',
-      'linear-gradient(135deg,#064e3b,#10b981)',
-      'linear-gradient(135deg,#1e1b4b,#6366f1)',
-      'linear-gradient(135deg,#1c1917,#a8a29e)',
-      'linear-gradient(135deg,#7f1d1d,#f97316)',
-      'linear-gradient(135deg,#0f172a,#475569)',
-      'linear-gradient(135deg,#052e16,#16a34a)',
-      'linear-gradient(135deg,#164e63,#22d3ee)',
-    ];
-
-    const destinations = [
-      {
-        id:1, name:'Bali', country:'Indonesia', region:'Asia', emoji:'🌴',
-        desc:'Tropical paradise with lush rice terraces, ancient temples, and world-class surf.',
-        tags:['Beach','Culture','Wellness'],
-        temp: [29,29,29,29,28,27,27,27,27,28,29,29],
-        price:[3,3,3,3,2,3,4,4,3,2,2,4],
-        rain: ['h','h','h','m','l','l','l','l','l','m','m','h'],
+    const DESTINATIONS = {
+      "Rio de Janeiro": {
+        sweetSpot: [3,4,5,7,8],
+        weatherLow:  [24,24,23,21,19,18,17,18,18,19,21,23],
+        weatherHigh: [31,32,30,28,26,25,24,25,25,27,28,30],
+        rain: [16,13,12,10,8,8,8,9,10,12,13,16],
+        rainIcon: ["🌧️","🌧️","🌧️","⛅","⛅","☀️","☀️","☀️","⛅","⛅","🌧️","🌧️"],
+        crowd: [9,9,5,3,3,3,5,3,3,5,6,9],
+        price: [8,9,5,3,3,3,5,3,3,5,5,9],
+        events: ["New Year's Eve aftermath (Réveillon)","Carnival — samba parades (peak)","Post-Carnival, quieter city","Easter festivities","Corpus Christi long weekend","Festas Juninas street parties","Winter school holidays","Rock in Rio (even years)","Rio International Film Festival","Nossa Senhora Aparecida holiday","Black Consciousness Day","Christmas in summer heat"],
+        tip: "April–June and August–September are sweet spots — budget fares, low crowds, and dry weather.",
+        flights: { base: 560, peak: 950, min: 405 }
       },
-      {
-        id:2, name:'Paris', country:'France', region:'Europe', emoji:'🗼',
-        desc:'The City of Light: world-class art, café culture, and that iconic iron tower.',
-        tags:['Culture','Food','Romance'],
-        temp: [5,6,10,13,17,21,23,23,20,15,9,5],
-        price:[3,3,3,3,4,5,5,5,4,3,3,4],
-        rain: ['m','m','m','m','m','m','l','l','m','m','m','m'],
+      "São Paulo": {
+        sweetSpot: [5,6,7,8],
+        weatherLow:  [18,18,18,16,13,11,10,11,13,15,16,17],
+        weatherHigh: [28,28,27,25,22,20,20,22,23,25,26,27],
+        rain: [18,16,15,12,9,7,6,7,10,13,13,15],
+        rainIcon: ["🌧️","🌧️","🌧️","⛅","⛅","☀️","☀️","☀️","⛅","🌧️","🌧️","🌧️"],
+        crowd: [7,8,4,4,3,3,4,3,3,4,5,7],
+        price: [7,8,4,4,3,3,4,3,3,4,4,7],
+        events: ["Virada Cultural preparations","Carnival blocos street parties","São Paulo Fashion Week","Easter & Tiradentes holiday","Corpus Christi weekend","Festa Junina month","São Paulo Int'l Film Festival","LGBTQ+ Pride Parade","São Paulo Biennial Art (even years)","São Paulo Restaurant Week","Black Consciousness Day","Christmas & Reveillon crowds"],
+        tip: "June–August are the coolest and driest months — ideal weather and low crowds after Carnival season.",
+        flights: { base: 560, peak: 950, min: 405 }
       },
-      {
-        id:3, name:'Tokyo', country:'Japan', region:'Asia', emoji:'⛩️',
-        desc:'Neon-lit megacity blending ancient shrines, cutting-edge tech, and phenomenal food.',
-        tags:['Culture','Food','Urban'],
-        temp: [6,7,11,16,20,24,28,30,26,20,14,8],
-        price:[3,3,5,4,3,3,3,3,3,3,3,4],
-        rain: ['l','l','m','m','m','h','h','l','h','m','m','l'],
+      "Mallorca": {
+        sweetSpot: [3,4,5,8],
+        weatherLow:  [8,8,10,13,17,21,24,25,21,16,12,9],
+        weatherHigh: [14,15,17,20,24,28,30,31,26,23,18,15],
+        rain: [6,5,4,5,4,2,1,2,5,6,9,6],
+        rainIcon: ["⛅","⛅","⛅","⛅","☀️","☀️","☀️","☀️","⛅","⛅","🌧️","⛅"],
+        crowd: [1,1,2,4,5,9,10,9,6,3,1,2],
+        price: [1,1,3,4,5,8,9,9,5,3,1,2],
+        events: ["Sant Sebastià Festival, Palma","Almond blossom season","Semana Santa processions","Fira del Ram spring fair","Festes de Maig (May Day)","Corpus Christi — Nit de Foc","Día de la Virgen del Carmen","Sant Bartomeu festival","La Verema grape harvest festival","Dijous Bo fair, Inca","Sant Martí wine & olive fests","Christmas market, Palma"],
+        tip: "April–May and September are the sweet spots — warm weather, far fewer crowds, and budget fares.",
+        flights: { base: 70, peak: 160, min: 30 }
       },
-      {
-        id:4, name:'Maldives', country:'Maldives', region:'Asia', emoji:'🐠',
-        desc:'Overwater bungalows, crystalline lagoons, and some of the best snorkelling on Earth.',
-        tags:['Beach','Luxury','Diving'],
-        temp: [29,29,30,30,30,29,29,28,29,29,29,29],
-        price:[5,5,4,3,2,2,2,2,3,3,4,5],
-        rain: ['l','l','l','m','m','h','h','h','h','m','m','l'],
+      "Bucharest": {
+        sweetSpot: [3,4,8,9],
+        weatherLow:  [-4,-2,3,9,14,17,18,18,13,7,2,-2],
+        weatherHigh: [4,6,12,19,24,28,31,31,25,18,10,5],
+        rain: [8,6,7,8,10,12,10,9,7,7,9,9],
+        rainIcon: ["⛅","⛅","⛅","⛅","⛅","🌧️","⛅","⛅","⛅","⛅","⛅","⛅"],
+        crowd: [2,2,3,5,6,7,8,7,5,4,2,3],
+        price: [2,2,3,5,5,6,7,7,5,4,2,3],
+        events: ["New Year & winter festivals","Dragobete (Romanian Valentine's, Feb 24)","Mărțișor spring celebration (Mar 1)","Easter — major Orthodox celebrations","Labour Day & spring markets","Dragon Festival & street food fairs","George Enescu Festival (odd years)","Summer open-air cinema season","George Enescu Festival peak (Sep, odd years)","National Wine Day & harvest festivals","National Day preparations (Dec 1)","Christmas market in Constitutiei Square"],
+        tip: "April, May and September offer pleasant temperatures, low crowds and some of Europe's cheapest flights.",
+        flights: { base: 45, peak: 110, min: 24 }
       },
-      {
-        id:5, name:'Barcelona', country:'Spain', region:'Europe', emoji:'🏖️',
-        desc:'Gaudí\'s surreal architecture, vibrant nightlife, and a beach right in the city.',
-        tags:['Beach','Architecture','Nightlife'],
-        temp: [10,11,14,17,21,25,28,28,25,20,14,11],
-        price:[2,2,3,3,4,5,5,5,4,3,2,2],
-        rain: ['m','m','m','l','l','l','l','l','m','m','m','m'],
+      "Bangkok": {
+        sweetSpot: [10,11,0],
+        weatherLow:  [23,24,26,27,27,27,26,26,26,25,24,22],
+        weatherHigh: [33,35,36,37,35,33,33,33,33,33,33,32],
+        rain: [2,3,4,5,16,18,18,18,20,17,7,1],
+        rainIcon: ["☀️","☀️","⛅","⛅","🌧️","🌧️","🌧️","🌧️","🌧️","🌧️","⛅","☀️"],
+        crowd: [9,7,6,7,4,3,3,3,3,3,6,8],
+        price: [9,7,6,7,4,3,3,3,3,3,5,8],
+        events: ["New Year celebrations & fireworks","Chinese New Year — Chinatown festivities","Makha Bucha Buddhist holiday","Songkran — Thai New Year water festival","Labour Day & Royal Ploughing Ceremony","Khao Phansa Buddhist Lent begins","Asalha Bucha & candle festival","Queen Mother's birthday (Aug 12)","Ok Phansa — end of Buddhist Lent","Vegetarian Festival, Chinatown","Loy Krathong festival of lights","King's birthday & high season begins"],
+        tip: "November–January is the golden window — dry, cooler, and perfect for sightseeing.",
+        flights: { base: 340, peak: 550, min: 225 }
       },
-      {
-        id:6, name:'Bangkok', country:'Thailand', region:'Asia', emoji:'🛕',
-        desc:'Street food heaven with glittering temples, hectic markets, and great-value luxury.',
-        tags:['Culture','Food','Budget'],
-        temp: [28,30,33,35,33,32,31,31,31,30,28,27],
-        price:[3,3,3,4,2,2,2,2,2,3,3,4],
-        rain: ['l','l','l','m','h','h','h','h','h','h','m','l'],
+      "Malta": {
+        sweetSpot: [3,4,9],
+        weatherLow:  [13,13,14,16,19,23,25,26,24,21,17,14],
+        weatherHigh: [16,16,18,21,25,30,33,33,30,26,21,17],
+        rain: [10,9,6,4,2,1,0,0,4,7,9,13],
+        rainIcon: ["🌧️","⛅","⛅","⛅","☀️","☀️","☀️","☀️","⛅","⛅","⛅","🌧️"],
+        crowd: [3,3,4,5,5,7,9,9,7,5,3,4],
+        price: [3,3,4,5,5,7,9,9,7,5,3,4],
+        events: ["Valletta Baroque Music Festival","Carnival in Valletta & Nadur","Malta Fireworks Festival begins","Good Friday silent processions","Isle of MTV preparations","Mnarja folk festival (Jun 28–29)","Malta Jazz Festival","Isle of MTV concert","Notte Bianca cultural night","Malta International Airshow","Valletta Film Festival","Christmas in Valletta markets"],
+        tip: "April–May and September are ideal — warm, dry, and far fewer crowds than peak summer.",
+        flights: { base: 100, peak: 190, min: 35 }
       },
-      {
-        id:7, name:'New York', country:'USA', region:'Americas', emoji:'🗽',
-        desc:'The city that never sleeps: world-class museums, Broadway, and an iconic skyline.',
-        tags:['Urban','Culture','Food'],
-        temp: [1,2,7,13,19,25,28,27,23,16,10,3],
-        price:[3,3,3,3,4,4,5,5,4,4,4,5],
-        rain: ['m','m','m','m','m','m','m','m','m','m','m','m'],
-      },
-      {
-        id:8, name:'Sydney', country:'Australia', region:'Oceania', emoji:'🦘',
-        desc:'Iconic harbour, golden beaches, and a laid-back lifestyle under the Southern Cross.',
-        tags:['Beach','Urban','Nature'],
-        temp: [24,24,22,19,16,13,12,13,15,18,21,23],
-        price:[5,5,4,3,2,2,2,2,2,3,4,5],
-        rain: ['m','m','m','m','m','l','l','l','l','l','m','m'],
-      },
-      {
-        id:9, name:'Rome', country:'Italy', region:'Europe', emoji:'🏛️',
-        desc:'Two thousand years of history on every corner, plus the world\'s best pasta.',
-        tags:['History','Food','Culture'],
-        temp: [8,9,12,16,20,26,29,29,25,19,13,8],
-        price:[3,3,3,4,4,5,5,5,4,3,3,3],
-        rain: ['m','m','m','l','l','l','l','l','l','m','m','m'],
-      },
-      {
-        id:10, name:'Iceland', country:'Iceland', region:'Europe', emoji:'🌋',
-        desc:'Northern Lights, geysers, glacier hikes, and the magical midnight sun.',
-        tags:['Nature','Adventure','Unique'],
-        temp: [-1,0,1,4,8,11,12,12,10,5,2,0],
-        price:[3,3,3,3,4,5,5,5,4,3,3,3],
-        rain: ['m','m','m','m','m','l','l','l','m','m','m','m'],
-      },
-      {
-        id:11, name:'Cape Town', country:'South Africa', region:'Africa', emoji:'🌍',
-        desc:'Dramatic Table Mountain, stunning beaches, world-class wine, and rich wildlife.',
-        tags:['Nature','Beach','Wine'],
-        temp: [24,24,23,20,17,15,14,15,16,18,21,23],
-        price:[5,5,4,3,2,2,2,2,2,3,4,4],
-        rain: ['l','l','l','l','m','h','h','h','m','m','l','l'],
-      },
-      {
-        id:12, name:'Cancun', country:'Mexico', region:'Americas', emoji:'🌮',
-        desc:'Caribbean turquoise waters, ancient Mayan ruins, and all-inclusive resorts.',
-        tags:['Beach','History','Nightlife'],
-        temp: [24,25,27,29,30,31,32,32,31,28,26,24],
-        price:[4,3,3,3,3,3,4,4,3,3,3,5],
-        rain: ['l','l','l','l','m','h','h','h','h','m','l','l'],
-      },
-    ];
+      "Santo Domingo": {
+        sweetSpot: [0,1,2,11],
+        weatherLow:  [21,21,21,22,23,24,24,24,24,23,23,21],
+        weatherHigh: [29,29,30,30,31,31,31,32,31,31,30,29],
+        rain: [8,6,6,9,13,13,14,14,14,13,11,9],
+        rainIcon: ["⛅","☀️","☀️","⛅","🌧️","🌧️","🌧️","🌧️","🌧️","🌧️","⛅","⛅"],
+        crowd: [8,7,6,5,4,4,5,5,5,6,6,9],
+        price: [8,7,5,4,4,4,5,5,4,5,6,9],
+        events: ["New Year celebrations — peak season","Carnival peak — La Vega & Santo Domingo","Independence Day (Feb 27) — big parades","Holy Week (Semana Santa) beach rush","Merengue & Bachata regional festivals","Puerto Plata Cultural Festival","Presidente beer music festivals","Santo Domingo Merengue Festival","Jazz Festival, Casa de Campo","Spirit of the Sea whale fest (Samaná)","Latin Music Awards season","Christmas — peak tourist influx begins"],
+        tip: "December–March is the dry season sweet spot — warm, sunny, and peak Caribbean energy.",
+        flights: { base: 420, peak: 750, min: 285 }
+      }
+    };
 
     // ── HELPERS ───────────────────────────────────────────────────────────────
-    function tempColor(t) {
-      if (t <= 0)  return '#93c5fd';
-      if (t <= 10) return '#6ee7b7';
-      if (t <= 18) return '#86efac';
-      if (t <= 24) return '#fde68a';
-      if (t <= 30) return '#fb923c';
-      return '#f87171';
+    function valueScore(d, m) {
+      const combined = (d.crowd[m] + d.price[m]) / 2;
+      const tempHigh = d.weatherHigh != null ? d.weatherHigh[m] : 20;
+      const rain = d.rain != null ? d.rain[m] : 5;
+      const w = (10 - combined) * 0.5 + Math.min(tempHigh / 3, 10) * 0.3 + (10 - Math.min(rain, 10) * 0.6) * 0.2;
+      return Math.round(Math.min(Math.max(w * 10, 0), 100));
     }
+    function scoreColor(s) { return s >= 70 ? "#1D9E75" : s >= 50 ? "#BA7517" : "#A32D2D"; }
+    function scoreLabel(s) { return s >= 70 ? "Great value" : s >= 50 ? "Moderate" : "Expensive / busy"; }
+    function levelColor(v) { return v <= 3 ? "#1D9E75" : v <= 6 ? "#BA7517" : "#A32D2D"; }
+    function levelLabel(v) { return v <= 3 ? "Low" : v <= 6 ? "Moderate" : "High"; }
 
-    function priceStr(p) { return '$'.repeat(p); }
-
-    // Sweet spot: good value (price ≤ 3) AND not heavy rain
-    function sweetIdxs(dest) {
-      return dest.price.reduce((acc, p, i) => {
-        if (p <= 3 && dest.rain[i] !== 'h') acc.add(i);
-        return acc;
-      }, new Set());
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     // ── STATE ─────────────────────────────────────────────────────────────────
-    let activeRegion = 'All';
+    const S = {
+      dest: "Rio de Janeiro",
+      customDest: "",
+      tab: "shoulder",
+      aiData: null,
+      loading: false,
+      selectedMonth: null,
+      // PriceMonitor
+      email: "",
+      tripType: "roundtrip",
+      outMonth: new Date().getMonth(),
+      retMonth: (new Date().getMonth() + 1) % 12,
+      maxPrice: DESTINATIONS["Rio de Janeiro"].flights.base * 2,
+      watching: false,
+      notified: false,
+    };
 
-    // ── RENDER CARDS ──────────────────────────────────────────────────────────
-    function renderCards() {
-      const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const grid = document.getElementById('cardGrid');
+    function currentData() {
+      return (S.aiData && S.dest === S.aiData.name)
+        ? S.aiData
+        : (DESTINATIONS[S.dest] || null);
+    }
 
-      const visible = destinations.filter(d => {
-        const regionOk = activeRegion === 'All' || d.region === activeRegion;
-        const searchOk = !q ||
-          d.name.toLowerCase().includes(q) ||
-          d.country.toLowerCase().includes(q) ||
-          d.region.toLowerCase().includes(q) ||
-          d.tags.some(t => t.toLowerCase().includes(q));
-        return regionOk && searchOk;
-      });
+    function setDest(name) {
+      const data = DESTINATIONS[name] || (S.aiData && S.aiData.name === name ? S.aiData : null);
+      S.dest = name;
+      S.selectedMonth = null;
+      S.customDest = "";
+      if (data) {
+        S.maxPrice = data.flights.base * 2;
+        S.watching = false;
+        S.notified = false;
+        S.tripType = "roundtrip";
+        S.outMonth = new Date().getMonth();
+        S.retMonth = (new Date().getMonth() + 1) % 12;
+      }
+      render();
+    }
 
-      if (!visible.length) {
-        grid.innerHTML = '<div class="no-results">No destinations found. Try a different search.</div>';
-        return;
+    // ── HTML BUILDERS ─────────────────────────────────────────────────────────
+    function flightPriceCard(label, price, sub, accent) {
+      return `<div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px">
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">${esc(label)}</div>
+        <div style="font-size:18px;font-weight:500;color:${accent || 'var(--color-text-primary)'}">€${price}</div>
+        ${sub ? `<div style="font-size:10px;color:var(--color-text-secondary);margin-top:2px">${esc(sub)}</div>` : ''}
+      </div>`;
+    }
+
+    function combinedBar(crowd, price, label) {
+      const combined = (crowd + price) / 2;
+      const color = levelColor(combined);
+      return `<div style="display:flex;align-items:center;gap:8px;width:100%">
+        <span style="width:28px;font-size:11px;color:var(--color-text-secondary);flex-shrink:0">${esc(label)}</span>
+        <div style="flex:1;height:10px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden">
+          <div style="width:${(combined/10)*100}%;height:100%;background:${color};border-radius:4px"></div>
+        </div>
+        <span style="width:44px;font-size:10px;color:${color};text-align:right">${levelLabel(combined)}</span>
+      </div>`;
+    }
+
+    function weatherRow(label, lo, hi, icon, rain) {
+      return `<div style="display:flex;align-items:center;gap:8px;width:100%">
+        <span style="width:28px;font-size:11px;color:var(--color-text-secondary);flex-shrink:0">${esc(label)}</span>
+        <span style="font-size:11px;color:var(--color-text-primary);min-width:72px">${lo}–${hi}°C</span>
+        <span style="font-size:13px">${icon}</span>
+        <span style="font-size:10px;color:var(--color-text-secondary)">${rain}d</span>
+      </div>`;
+    }
+
+    function buildPriceMonitor(dest, data) {
+      const f = data.flights;
+      const outFactor = 0.8 + (data.price[S.outMonth] / 10) * 0.4;
+      const retFactor = 0.8 + (data.price[S.retMonth] / 10) * 0.4;
+      const outPrice = Math.round(f.base * outFactor);
+      const rtPrice  = Math.round(f.base * 1.85 * ((outFactor + retFactor) / 2));
+      const isGoodDeal = outPrice <= f.min + Math.round(f.min * 0.15);
+
+      const minR = S.tripType === "roundtrip" ? Math.round(f.min * 1.85) : f.min;
+      const maxR = S.tripType === "roundtrip" ? Math.round(f.peak * 2)   : f.peak;
+
+      const monthOpts   = MONTHS.map((m, i) => `<option value="${i}"${i === S.outMonth ? ' selected' : ''}>${m}</option>`).join('');
+      const retMonthOpts = MONTHS.map((m, i) => `<option value="${i}"${i === S.retMonth ? ' selected' : ''}>${m}</option>`).join('');
+
+      const tripBtns = ['oneway','roundtrip'].map(t => {
+        const active = S.tripType === t;
+        return `<button data-triptype="${t}" style="font-size:12px;padding:5px 12px;background:${active ? 'var(--color-background-secondary)' : 'transparent'};border:0.5px solid ${active ? 'var(--color-border-primary)' : 'var(--color-border-tertiary)'}">${t === 'oneway' ? 'One-way' : 'Round trip'}</button>`;
+      }).join('');
+
+      let body = '';
+      if (S.tripType === "roundtrip") {
+        body = `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+            <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px">
+              <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:6px">Outbound month</div>
+              <select id="te-out-month">${monthOpts}</select>
+            </div>
+            <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px">
+              <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:6px">Return month</div>
+              <select id="te-ret-month">${retMonthOpts}</select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px">
+            ${flightPriceCard("Round trip total", rtPrice, `${MONTHS[S.outMonth]} out · ${MONTHS[S.retMonth]} back`, isGoodDeal ? "#1D9E75" : null)}
+            ${flightPriceCard("Historical low RT", Math.round(f.min * 1.85), "best observed", "#1D9E75")}
+            ${flightPriceCard("Peak season RT", Math.round(f.peak * 1.85), "high season est.", null)}
+          </div>`;
+      } else {
+        body = `
+          <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;margin-bottom:12px">
+            <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:6px">Departure month</div>
+            <select id="te-out-month">${monthOpts}</select>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px">
+            ${flightPriceCard(`One-way (${MONTHS[S.outMonth]})`, outPrice, "est. from Germany", isGoodDeal ? "#1D9E75" : null)}
+            ${flightPriceCard("Historical low", f.min, "best observed", "#1D9E75")}
+            ${flightPriceCard("Peak one-way", f.peak, "high season est.", null)}
+          </div>
+          ${isGoodDeal ? `<div style="margin-bottom:14px;padding:10px 14px;background:var(--color-background-success);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-success);font-size:13px;color:var(--color-text-success)">${MONTHS[S.outMonth]} is near the historical low — good time to book.</div>` : ''}`;
       }
 
-      grid.innerHTML = visible.map((d, idx) => {
-        const sw = sweetIdxs(d);
-        const sweetMonths = MONTHS.filter((_, i) => sw.has(i));
-        const pills = sweetMonths.length
-          ? sweetMonths.slice(0, 5).map(m => `<span class="sweet-pill">${m}</span>`).join('')
-          : `<span class="sweet-pill" style="background:#fef9c3;color:#a16207">Shoulder season</span>`;
+      const watchLabel = S.watching ? (S.notified ? "Active" : "Setting up...") : "Watch price";
 
-        return `
-          <div class="card" onclick="openModal(${d.id})" style="--thumb-bg:${GRADIENTS[idx % GRADIENTS.length]}">
-            <div class="card-thumb" style="background:${GRADIENTS[idx % GRADIENTS.length]}">${d.emoji}</div>
-            <div class="card-body">
-              <div class="card-location">${d.country} &middot; ${d.region}</div>
-              <div class="card-name">${d.name}</div>
-              <div class="card-desc">${d.desc}</div>
-              <div class="tags">${d.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-              <div class="card-sweet">
-                <span class="card-sweet-label">🌟 Best months</span>
-                ${pills}
-              </div>
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    // ── MODAL ─────────────────────────────────────────────────────────────────
-    function openModal(id) {
-      const d = destinations.find(x => x.id === id);
-      if (!d) return;
-
-      document.getElementById('modalEmoji').textContent = d.emoji;
-      document.getElementById('modalName').textContent  = d.name;
-      document.getElementById('modalSub').textContent   = `${d.country} · ${d.region}`;
-      document.getElementById('modalTags').innerHTML    = d.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
-
-      const sw  = sweetIdxs(d);
-      const sweetNames = MONTHS.filter((_, i) => sw.has(i));
-
-      // Temperature chart
-      const maxT = Math.max(...d.temp), minT = Math.min(...d.temp);
-      const rng  = maxT - minT || 1;
-      const bars = d.temp.map((t, i) => {
-        const h   = 15 + Math.round(((t - minT) / rng) * 82);
-        const col = tempColor(t);
-        const cls = sw.has(i) ? 'bar is-sweet' : 'bar';
-        return `<div class="bar-col">
-          <div class="bar-val">${t}°</div>
-          <div class="${cls}" style="height:${h}%;background:${col}"></div>
-        </div>`;
-      }).join('');
-
-      // Month labels row
-      const mLabels = MONTHS.map(m => `<div class="month-abbr">${m}</div>`).join('');
-
-      // Price row
-      const priceRow = d.price.map((p, i) => {
-        const cls = sw.has(i) ? 'price-label is-sweet' : 'price-label';
-        return `<div class="month-cell"><div class="${cls}">${priceStr(p)}</div></div>`;
-      }).join('');
-
-      // Rain row
-      const rainIcon = { l:'☀️', m:'🌤️', h:'🌧️' };
-      const rainRow  = d.rain.map(r => `<div class="month-cell"><span class="rain-icon">${rainIcon[r]}</span></div>`).join('');
-
-      // Sweet spot box
-      const sweetBox = sweetNames.length
-        ? `<div class="sweet-box">
-            <h3>🌟 Weather Sweet Spots</h3>
-            <div class="sweet-pills">${sweetNames.map(m => `<span class="sweet-badge">${m}</span>`).join('')}</div>
-            <div class="sweet-note">Best combination of lower prices and minimal rainfall. Green-outlined bars above mark these months.</div>
-          </div>`
-        : `<div class="warn-box">
-            <h3>⚠️ Peak &amp; Rain Often Overlap</h3>
-            <p>High season aligns with best weather here. Travel in shoulder months for better value — check conditions carefully.</p>
-          </div>`;
-
-      document.getElementById('modalBody').innerHTML = `
-        ${sweetBox}
-
-        <div style="margin-bottom:1.75rem">
-          <div class="section-label">Monthly Average Temperature</div>
-          <div class="temp-chart">${bars}</div>
-          <div class="month-row">${mLabels}</div>
-
-          <div class="month-row" style="margin-top:1rem">
-            <div style="flex:0 0 3.5rem;font-size:0.65rem;color:var(--muted);font-weight:600;align-self:center">Price</div>
-            ${priceRow}
+      return `<div style="margin-top:4px">
+        <div style="display:flex;gap:6px;margin-bottom:14px">${tripBtns}</div>
+        ${body}
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px;margin-bottom:12px">
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:6px">Alert me when ${S.tripType === 'roundtrip' ? 'round trip' : 'one-way'} drops below</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span id="te-price-display" style="font-size:14px;font-weight:500">€${S.maxPrice}</span>
+            <input type="range" id="te-max-price" min="${minR}" max="${maxR}" step="10" style="flex:1">
           </div>
-
-          <div class="month-row" style="margin-top:0.4rem">
-            <div style="flex:0 0 3.5rem;font-size:0.65rem;color:var(--muted);font-weight:600;align-self:center">Rain</div>
-            ${rainRow}
-          </div>
-
-          <div class="legend">
-            <div class="legend-item"><div class="legend-swatch" style="background:#93c5fd"></div>≤0°C</div>
-            <div class="legend-item"><div class="legend-swatch" style="background:#6ee7b7"></div>≤10°C</div>
-            <div class="legend-item"><div class="legend-swatch" style="background:#86efac"></div>≤18°C</div>
-            <div class="legend-item"><div class="legend-swatch" style="background:#fde68a"></div>≤24°C</div>
-            <div class="legend-item"><div class="legend-swatch" style="background:#fb923c"></div>≤30°C</div>
-            <div class="legend-item"><div class="legend-swatch" style="background:#f87171"></div>&gt;30°C</div>
-            <div class="legend-item"><div class="legend-sweet"></div>Sweet spot month</div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--color-text-secondary);margin-top:2px">
+            <span>€${minR} low</span><span>€${maxR} peak</span>
           </div>
         </div>
+        <div style="display:flex;gap:8px">
+          <input type="email" id="te-email" placeholder="your@email.com" value="${esc(S.email)}" style="flex:1">
+          <button id="te-watch-btn" style="white-space:nowrap;font-size:13px">${watchLabel}</button>
+        </div>
+        ${S.notified ? `<div style="margin-top:10px;padding:10px 14px;background:var(--color-background-success);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-success);font-size:13px;color:var(--color-text-success)">Alert set for ${esc(dest)} — you'll be notified at ${esc(S.email)} when the ${S.tripType === 'roundtrip' ? 'round trip' : 'one-way'} drops below €${S.maxPrice}.</div>` : ''}
+      </div>`;
+    }
 
-        <div style="background:#f8fafc;border-radius:10px;padding:1rem 1.1rem">
-          <p style="font-size:0.85rem;color:var(--muted);line-height:1.65">${d.desc}</p>
+    function buildBookingGauge(data) {
+      const now = new Date().getMonth();
+      const score = valueScore(data, now);
+      const color = scoreColor(score);
+      const dash  = `${(score / 100) * 226} 226`;
+      const allScores = MONTHS.map((_, i) => valueScore(data, i));
+      let nextBetter = -1;
+      for (let i = now + 1; i < 12; i++) {
+        if (allScores[i] > score) { nextBetter = i; break; }
+      }
+      return `<div style="margin-top:4px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div>
+            <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:2px">Book now score — ${MONTHS[now]}</div>
+            <div style="font-size:28px;font-weight:500;color:${color}">${score}<span style="font-size:14px;font-weight:400">/100</span></div>
+            <div style="font-size:12px;color:${color};margin-top:2px">${scoreLabel(score)}</div>
+          </div>
+          <svg viewBox="0 0 90 90" width="90" height="90">
+            <circle cx="45" cy="45" r="36" fill="none" stroke="var(--color-border-tertiary)" stroke-width="10"/>
+            <circle cx="45" cy="45" r="36" fill="none" stroke="${color}" stroke-width="10"
+              stroke-dasharray="${dash}" stroke-linecap="round" transform="rotate(-90 45 45)"/>
+            <text x="45" y="49" text-anchor="middle" font-size="15" font-weight="500" fill="${color}">${score}</text>
+          </svg>
+        </div>
+        ${nextBetter !== -1 ? `<div style="font-size:12px;color:var(--color-text-secondary);padding:8px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">Better value ahead: ${MONTHS[nextBetter]} scores ${allScores[nextBetter]}/100</div>` : ''}
+      </div>`;
+    }
+
+    function buildSeasonsTab(data, scores) {
+      const monthCells = MONTHS.map((m, i) => {
+        const s = scores[i];
+        const isSweet    = data.sweetSpot && data.sweetSpot.includes(i);
+        const isSelected = S.selectedMonth === i;
+        const bg         = isSelected ? (isSweet ? "#5DCAA5" : "var(--color-border-tertiary)")
+                                      : (isSweet ? "#E1F5EE" : "var(--color-background-secondary)");
+        const borderCol  = isSelected ? "var(--color-border-primary)" : isSweet ? "#9FE1CB" : "var(--color-border-tertiary)";
+        const textCol    = isSweet ? "#085041" : "var(--color-text-secondary)";
+        return `<div data-month="${i}" style="text-align:center;cursor:pointer">
+          <div style="font-size:9px;color:var(--color-text-secondary);margin-bottom:3px">${m}</div>
+          <div style="height:52px;background:${bg};border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0.5px solid ${borderCol}">
+            <span style="font-size:12px;font-weight:500;color:${textCol}">${s}</span>
+            <span style="font-size:9px;color:${textCol}">${data.weatherHigh ? data.weatherHigh[i] : '—'}°</span>
+            ${isSweet ? `<span style="font-size:8px;color:#0F6E56">★</span>` : ''}
+          </div>
         </div>`;
+      }).join('');
 
-      document.getElementById('modalOverlay').classList.add('open');
-      document.body.style.overflow = 'hidden';
+      let detail = '';
+      if (S.selectedMonth !== null) {
+        const i = S.selectedMonth;
+        const f = data.flights;
+        const factor   = 0.8 + (data.price[i] / 10) * 0.4;
+        const combined = (data.crowd[i] + data.price[i]) / 2;
+        detail = `<div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px;margin-bottom:12px;border:0.5px solid var(--color-border-tertiary)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span style="font-size:13px;font-weight:500">${MONTHS[i]} — details</span>
+            <button data-close-month style="font-size:11px;padding:2px 8px;border:0.5px solid var(--color-border-tertiary)">close</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
+            <div><div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:2px">Temperature</div><div style="font-size:13px;font-weight:500">${data.weatherLow[i]}–${data.weatherHigh[i]}°C</div></div>
+            <div><div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:2px">Rainy days</div><div style="font-size:13px;font-weight:500">${data.rainIcon[i]} ${data.rain[i]}d</div></div>
+            <div><div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:2px">Crowd &amp; price</div><div style="font-size:13px;font-weight:500;color:${levelColor(combined)}">${levelLabel(combined)}</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
+            <div><div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:2px">One-way est.</div><div style="font-size:13px;font-weight:500">€${Math.round(f.base * factor)}</div></div>
+            <div><div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:2px">Round trip est.</div><div style="font-size:13px;font-weight:500">€${Math.round(f.base * 1.85 * factor)}</div></div>
+            <div><div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:2px">Value score</div><div style="font-size:13px;font-weight:500;color:${scoreColor(scores[i])}">${scores[i]}/100</div></div>
+          </div>
+          <div style="padding-top:10px;border-top:0.5px solid var(--color-border-tertiary)">
+            <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">Events &amp; holidays</div>
+            <div style="font-size:13px">${esc(data.events[i] || '—')}</div>
+          </div>
+        </div>`;
+      }
+
+      const bars    = MONTHS.map((m, i) => `<div style="height:28px;display:flex;align-items:center;margin-bottom:2px">${combinedBar(data.crowd[i], data.price[i], m)}</div>`).join('');
+      const weather = MONTHS.map((m, i) => `<div style="height:28px;display:flex;align-items:center;margin-bottom:2px">${weatherRow(m, data.weatherLow[i], data.weatherHigh[i], data.rainIcon[i], data.rain[i])}</div>`).join('');
+
+      return `<div>
+        <div id="te-month-grid" style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:10px">${monthCells}</div>
+        ${detail}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px">Crowd &amp; price level</div>
+            ${bars}
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px">Weather</div>
+            ${weather}
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;font-size:11px;color:var(--color-text-secondary);margin-top:12px;flex-wrap:wrap">
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#9FE1CB;display:inline-block"></span> Sweet spot ★</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);display:inline-block"></span> Other months</span>
+          <span style="margin-left:auto">Click a month for details</span>
+        </div>
+      </div>`;
     }
 
-    function closeModal() {
-      document.getElementById('modalOverlay').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    function handleOverlayClick(e) {
-      if (e.target === document.getElementById('modalOverlay')) closeModal();
-    }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    function buildMainPanel(data, scores) {
+      const tabBtns = ['shoulder','flights','gauge'].map(t => {
+        const label  = t === 'shoulder' ? 'Seasons' : t === 'flights' ? 'Flights' : 'Gauge';
+        const active = S.tab === t;
+        return `<button data-tab="${t}" style="font-size:11px;padding:4px 10px;background:${active ? 'var(--color-background-secondary)' : 'transparent'};border:0.5px solid ${active ? 'var(--color-border-primary)' : 'var(--color-border-tertiary)'}">${label}</button>`;
+      }).join('');
 
-    // ── REGION FILTER ─────────────────────────────────────────────────────────
-    function setFilter(btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeRegion = btn.dataset.region;
-      renderCards();
+      const content = S.tab === 'shoulder' ? buildSeasonsTab(data, scores)
+                    : S.tab === 'flights'  ? buildPriceMonitor(S.dest, data)
+                    : buildBookingGauge(data);
+
+      return `<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:14px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px">
+          <div>
+            <div style="font-size:17px;font-weight:500">${esc(S.dest)}</div>
+            <div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">${esc(data.tip || '')}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;margin-left:12px">${tabBtns}</div>
+        </div>
+        ${content}
+      </div>`;
     }
 
-    // ── BACKGROUND COLOUR ─────────────────────────────────────────────────────
-    const bgColors = ['#f1f5f9','#fce7f3','#dcfce7','#dbeafe','#fef9c3','#ede9fe','#ccfbf1','#fee2e2'];
+    function buildHTML() {
+      const data   = currentData();
+      const scores = data ? MONTHS.map((_, i) => valueScore(data, i)) : [];
+
+      const destBtns = Object.keys(DESTINATIONS).map(d => {
+        const active = S.dest === d;
+        return `<button data-dest="${esc(d)}" style="font-size:12px;padding:4px 10px;background:${active ? 'var(--color-background-secondary)' : 'transparent'};border:0.5px solid ${active ? 'var(--color-border-primary)' : 'var(--color-border-tertiary)'}">${esc(d)}</button>`;
+      }).join('');
+
+      const aiBtn = S.aiData ? `<button data-dest="${esc(S.aiData.name)}" style="font-size:12px;padding:4px 10px;background:${S.dest === S.aiData.name ? 'var(--color-background-secondary)' : 'transparent'};border:0.5px solid ${S.dest === S.aiData.name ? 'var(--color-border-primary)' : 'var(--color-border-tertiary)'}">${esc(S.aiData.name)}</button>` : '';
+
+      return `
+        <div style="margin-bottom:20px">
+          <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px">Value-Optimizing Explorer</div>
+          <div style="font-size:22px;font-weight:500;margin-bottom:14px">Find the best time to travel</div>
+          <div style="margin-bottom:10px">
+            <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">Departing from</div>
+            <button style="font-size:12px;padding:4px 12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-primary);cursor:default">🇩🇪 Germany</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <input type="text" id="te-search" placeholder="Search any destination..." value="${esc(S.customDest)}" style="flex:1;font-size:14px">
+            <button id="te-search-btn" style="font-size:13px;min-width:80px">${S.loading ? 'Searching...' : 'Search ↗'}</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">${destBtns}${aiBtn}</div>
+        </div>
+
+        ${S.loading ? `<div style="text-align:center;padding:2rem;color:var(--color-text-secondary);font-size:14px">Analyzing ${esc(S.customDest)}...</div>` : ''}
+        ${!S.loading && data ? buildMainPanel(data, scores) : ''}
+        ${!S.loading && data ? `<div style="font-size:11px;color:var(--color-text-secondary);text-align:center">Value score = crowd &amp; price (50%) + weather (30%) + dry days (20%). Flight estimates from Germany, approx.</div>` : ''}
+      `;
+    }
+
+    // ── RENDER ────────────────────────────────────────────────────────────────
+    function render() {
+      const root = document.getElementById('te-root');
+      if (!root) return;
+
+      // Preserve focus context
+      const focusedId  = document.activeElement && document.activeElement.id;
+      const focusedVal = document.activeElement && document.activeElement.value;
+
+      root.innerHTML = buildHTML();
+      attachListeners();
+
+      // Restore focus
+      if (focusedId) {
+        const el = document.getElementById(focusedId);
+        if (el) {
+          el.focus();
+          if (focusedVal != null && 'value' in el) el.value = focusedVal;
+        }
+      }
+    }
+
+    // ── EVENT LISTENER WIRING ─────────────────────────────────────────────────
+    function attachListeners() {
+      // Search input — update state only, no re-render
+      const searchEl = document.getElementById('te-search');
+      if (searchEl) {
+        searchEl.addEventListener('input', e => { S.customDest = e.target.value; });
+        searchEl.addEventListener('keydown', e => { if (e.key === 'Enter') handleSearch(); });
+      }
+      // Search button
+      const searchBtn = document.getElementById('te-search-btn');
+      if (searchBtn) searchBtn.addEventListener('click', handleSearch);
+
+      // Destination buttons (event delegation on root)
+      document.querySelectorAll('#te-root [data-dest]').forEach(btn => {
+        btn.addEventListener('click', () => setDest(btn.dataset.dest));
+      });
+
+      // Tab buttons
+      document.querySelectorAll('#te-root [data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => { S.tab = btn.dataset.tab; render(); });
+      });
+
+      // Month grid cells
+      const grid = document.getElementById('te-month-grid');
+      if (grid) {
+        grid.addEventListener('click', e => {
+          const cell = e.target.closest('[data-month]');
+          if (cell) {
+            const i = Number(cell.dataset.month);
+            S.selectedMonth = S.selectedMonth === i ? null : i;
+            render();
+          }
+        });
+      }
+      // Close month detail button
+      const closeBtn = document.querySelector('#te-root [data-close-month]');
+      if (closeBtn) closeBtn.addEventListener('click', () => { S.selectedMonth = null; render(); });
+
+      // Trip type buttons
+      document.querySelectorAll('#te-root [data-triptype]').forEach(btn => {
+        btn.addEventListener('click', () => { S.tripType = btn.dataset.triptype; render(); });
+      });
+
+      // Month selects
+      const outSel = document.getElementById('te-out-month');
+      if (outSel) outSel.addEventListener('change', e => { S.outMonth = Number(e.target.value); render(); });
+      const retSel = document.getElementById('te-ret-month');
+      if (retSel) retSel.addEventListener('change', e => { S.retMonth = Number(e.target.value); render(); });
+
+      // Range slider — partial update only (no re-render while dragging)
+      const rangeEl = document.getElementById('te-max-price');
+      if (rangeEl) {
+        rangeEl.value = S.maxPrice; // set programmatically (HTML attr alone is unreliable)
+        rangeEl.addEventListener('input', e => {
+          S.maxPrice = Number(e.target.value);
+          const disp = document.getElementById('te-price-display');
+          if (disp) disp.textContent = `€${S.maxPrice}`;
+        });
+      }
+
+      // Email — update state only
+      const emailEl = document.getElementById('te-email');
+      if (emailEl) emailEl.addEventListener('input', e => { S.email = e.target.value; });
+
+      // Watch button
+      const watchBtn = document.getElementById('te-watch-btn');
+      if (watchBtn) watchBtn.addEventListener('click', handleWatch);
+    }
+
+    // ── HANDLERS ─────────────────────────────────────────────────────────────
+    function handleSearch() {
+      if (!S.customDest.trim()) return;
+      S.loading = true;
+      render();
+      const query = S.customDest.trim();
+      fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 1200,
+          messages: [{ role: "user", content: `You are a travel data expert. For "${query}", return ONLY a JSON object (no markdown) with this structure: {"name":"City","sweetSpot":[0-indexed best months],"weatherLow":[12 avg low Celsius],"weatherHigh":[12 avg high Celsius],"rain":[12 rainy days per month],"rainIcon":["12 icons: ☀️ ≤3d, ⛅ 4-8d, 🌧️ 9+d"],"crowd":[12 levels 1-10],"price":[12 levels 1-10],"events":["12 event strings Jan-Dec"],"tip":"one sentence","flights":{"base":avg one-way from Germany EUR,"peak":peak EUR,"min":lowest EUR}}` }]
+        })
+      })
+      .then(r => r.json())
+      .then(json => {
+        const text   = json.content.map(b => b.text || "").join("").replace(/```json|```/g, "").trim();
+        const parsed = JSON.parse(text);
+        S.aiData        = parsed;
+        S.dest          = parsed.name;
+        S.loading       = false;
+        S.selectedMonth = null;
+        S.maxPrice      = parsed.flights.base * 2;
+        render();
+      })
+      .catch(() => { S.loading = false; render(); });
+    }
+
+    function handleWatch() {
+      if (!S.email) return;
+      S.watching = true;
+      render();
+      setTimeout(() => { S.notified = true; render(); }, 2000);
+    }
+
+    // ── BACKGROUND COLOR ─────────────────────────────────────────────────────
+    const bgPalette = ['#f1f5f9','#fce7f3','#dcfce7','#dbeafe','#fef9c3','#ede9fe','#ccfbf1','#fee2e2'];
     let bgIdx = 0;
     function changeColor() {
-      bgIdx = (bgIdx + 1) % bgColors.length;
-      document.body.style.backgroundColor = bgColors[bgIdx];
+      bgIdx = (bgIdx + 1) % bgPalette.length;
+      document.body.style.backgroundColor = bgPalette[bgIdx];
     }
 
-    // ── INIT ──────────────────────────────────────────────────────────────────
-    renderCards();
+    // ── INIT ─────────────────────────────────────────────────────────────────
+    render();
   </script>
 </body>
 </html>
