@@ -3,68 +3,625 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jack's Sandbox</title>
+  <title>Travel Explorer</title>
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0f172a;
+      --teal:   #0891b2;
+      --teal-d: #0e7490;
+      --green:  #0f766e;
+      --orange: #f97316;
+      --bg:     #f1f5f9;
+      --card:   #ffffff;
+      --text:   #0f172a;
+      --muted:  #64748b;
+      --border: #e2e8f0;
+    }
+
     body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 2rem 0;
-      font-family: Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       transition: background-color 0.4s ease;
-      background-color: #f0f0f0;
     }
 
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 2rem;
-      color: #333;
+    /* ── HEADER ── */
+    .site-header {
+      background: var(--navy);
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-
-    button {
-      padding: 0.75rem 1.5rem;
-      font-size: 1rem;
+    .site-title { color: #e2e8f0; font-size: 1rem; font-weight: 600; letter-spacing: 0.01em; }
+    .color-btn {
+      padding: 0.35rem 0.9rem;
+      background: rgba(255,255,255,0.1);
+      color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
       cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      background-color: #4a90e2;
+      font-size: 0.8rem;
+      transition: background 0.15s;
+    }
+    .color-btn:hover { background: rgba(255,255,255,0.18); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0891b2 100%);
+      padding: 4rem 1.5rem 3.5rem;
+      text-align: center;
       color: white;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.6rem;
+    }
+    .hero p { font-size: 1.05rem; color: #94a3b8; margin-bottom: 2rem; }
+    .search-wrap { max-width: 460px; margin: 0 auto; position: relative; }
+    .search-wrap input {
+      width: 100%;
+      padding: 0.85rem 1.25rem 0.85rem 2.9rem;
+      border-radius: 50px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+      color: var(--text);
+    }
+    .search-icon {
+      position: absolute; left: 1rem; top: 50%;
+      transform: translateY(-50%); font-size: 1rem; pointer-events: none;
     }
 
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+    /* ── FILTERS ── */
+    .filters {
+      display: flex; gap: 0.5rem;
+      padding: 1.5rem 2rem 0.5rem;
+      overflow-x: auto;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .filter-btn {
+      padding: 0.4rem 1.15rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-size: 0.85rem; font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s;
+      color: var(--muted);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--teal); background: var(--teal); color: white;
     }
 
-    button:active {
-      transform: translateY(0);
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.25rem;
+      padding: 1.25rem 2rem 3rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid var(--border);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.11); }
+    .card-thumb {
+      height: 110px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.25rem;
+    }
+    .card-body { padding: 1rem 1.2rem 1.3rem; }
+    .card-location {
+      font-size: 0.7rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.2rem;
+    }
+    .card-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .card-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.75rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.8rem; }
+    .tag {
+      font-size: 0.68rem; padding: 0.18rem 0.55rem;
+      border-radius: 50px; background: #f1f5f9; color: var(--muted); font-weight: 500;
+    }
+    .card-sweet { font-size: 0.72rem; color: var(--green); font-weight: 600; }
+    .card-sweet-label { display: block; margin-bottom: 4px; }
+    .sweet-pill {
+      display: inline-block; background: #ccfbf1; color: var(--green);
+      padding: 0.15rem 0.5rem; border-radius: 4px; margin: 2px 2px 0 0;
+      font-weight: 600;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55); z-index: 200;
+      overflow-y: auto; padding: 1.5rem 1rem;
+      backdrop-filter: blur(2px);
+    }
+    .modal-overlay.open { display: block; }
+    .modal {
+      background: white; border-radius: 20px;
+      max-width: 740px; margin: 0 auto;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+    }
+    .modal-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0891b2 100%);
+      padding: 2rem 2rem 1.75rem;
+      color: white; position: relative;
+      display: flex; align-items: flex-start; gap: 1.25rem;
+    }
+    .modal-emoji { font-size: 3.5rem; flex-shrink: 0; }
+    .modal-title { font-size: 1.85rem; font-weight: 800; line-height: 1.1; }
+    .modal-sub { color: #94a3b8; font-size: 0.9rem; margin-top: 0.3rem; }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+    .modal-tag {
+      background: rgba(255,255,255,0.12); color: #e2e8f0;
+      font-size: 0.7rem; padding: 0.18rem 0.55rem;
+      border-radius: 50px; font-weight: 500;
+    }
+    .modal-close {
+      position: absolute; right: 1.1rem; top: 1.1rem;
+      background: rgba(255,255,255,0.12); border: none; color: white;
+      width: 2rem; height: 2rem; border-radius: 50%;
+      cursor: pointer; font-size: 0.9rem; display: flex;
+      align-items: center; justify-content: center; transition: background 0.15s;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.22); }
+    .modal-body { padding: 1.75rem; }
+
+    .section-label {
+      font-size: 0.68rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--muted);
+      font-weight: 700; margin-bottom: 0.65rem;
+    }
+
+    /* Sweet spot box */
+    .sweet-box {
+      background: #f0fdfa; border: 1.5px solid #99f6e4;
+      border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 1.75rem;
+    }
+    .sweet-box h3 { font-size: 0.95rem; font-weight: 700; color: var(--green); margin-bottom: 0.65rem; }
+    .sweet-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.6rem; }
+    .sweet-badge {
+      background: var(--green); color: white;
+      padding: 0.28rem 0.85rem; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 600;
+    }
+    .sweet-note { font-size: 0.82rem; color: #0f766e; line-height: 1.5; }
+
+    .warn-box {
+      background: #fefce8; border: 1.5px solid #fef08a;
+      border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 1.75rem;
+    }
+    .warn-box h3 { font-size: 0.95rem; font-weight: 700; color: #a16207; margin-bottom: 0.4rem; }
+    .warn-box p { font-size: 0.82rem; color: #a16207; line-height: 1.5; }
+
+    /* Temperature bar chart */
+    .temp-chart {
+      display: flex; align-items: flex-end; gap: 3px;
+      height: 110px; margin-bottom: 4px;
+    }
+    .bar-col {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; height: 100%; justify-content: flex-end;
+    }
+    .bar-val { font-size: 0.52rem; color: var(--muted); margin-bottom: 2px; font-weight: 600; }
+    .bar {
+      width: 100%; border-radius: 3px 3px 0 0; min-height: 4px;
+      position: relative; transition: opacity 0.15s;
+    }
+    .bar.is-sweet { box-shadow: 0 0 0 2px var(--green); }
+
+    /* Shared row layout for price / rain */
+    .month-row { display: flex; gap: 3px; margin-top: 0.6rem; }
+    .month-cell {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; gap: 1px;
+    }
+    .month-abbr {
+      flex: 1; text-align: center;
+      font-size: 0.58rem; color: var(--muted); font-weight: 500;
+    }
+    .price-label {
+      font-size: 0.58rem; font-weight: 700; color: var(--orange);
+      letter-spacing: -0.03em;
+    }
+    .price-label.is-sweet { color: var(--green); }
+    .rain-icon { font-size: 0.7rem; }
+
+    /* Legend */
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 0.6rem 1rem;
+      margin-top: 0.85rem; padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .legend-item { display: flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; color: var(--muted); }
+    .legend-swatch { width: 11px; height: 11px; border-radius: 2px; flex-shrink: 0; }
+    .legend-sweet { width: 11px; height: 11px; border-radius: 2px; background: #e2e8f0; box-shadow: 0 0 0 2px var(--green); flex-shrink: 0; }
+
+    /* No results */
+    .no-results {
+      grid-column: 1 / -1; text-align: center;
+      padding: 3.5rem; color: var(--muted); font-size: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 2.5rem 1rem 2.5rem; }
+      .grid { padding: 1rem 1rem 2rem; }
+      .filters { padding: 1rem 1rem 0.5rem; }
+      .modal-body { padding: 1.25rem; }
+      .modal-header { padding: 1.5rem 1.25rem; }
+      .modal-emoji { font-size: 2.5rem; }
+      .modal-title { font-size: 1.5rem; }
     }
   </style>
 </head>
 <body>
-  <h1>Welcome to Jack's Sandbox</h1>
-  <button onclick="changeColor()">Change Background Color</button>
 
-  <div style="width: 80%; max-width: 900px; padding: 2rem; text-align: center;">
-    <iframe src="https://claude.site/public/artifacts/e55d6a53-c5a3-43e6-a0b0-2c09a381b75b/embed" title="Claude Artifact" width="100%" height="600" frameborder="0" allow="clipboard-write" allowfullscreen></iframe>
+  <!-- Header -->
+  <header class="site-header">
+    <span class="site-title">✈ Jack's Sandbox</span>
+    <button class="color-btn" onclick="changeColor()">Change Background</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Travel Explorer</h1>
+    <p>Discover the best time to visit any destination — by weather, price &amp; vibe</p>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="Search destinations, regions, or vibes…" oninput="renderCards()">
+    </div>
+  </section>
+
+  <!-- Region filters -->
+  <div class="filters">
+    <button class="filter-btn active" data-region="All"      onclick="setFilter(this)">All</button>
+    <button class="filter-btn"        data-region="Asia"     onclick="setFilter(this)">Asia</button>
+    <button class="filter-btn"        data-region="Europe"   onclick="setFilter(this)">Europe</button>
+    <button class="filter-btn"        data-region="Americas" onclick="setFilter(this)">Americas</button>
+    <button class="filter-btn"        data-region="Africa"   onclick="setFilter(this)">Africa</button>
+    <button class="filter-btn"        data-region="Oceania"  onclick="setFilter(this)">Oceania</button>
+  </div>
+
+  <!-- Card grid -->
+  <div class="grid" id="cardGrid"></div>
+
+  <!-- Detail modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <div class="modal-emoji" id="modalEmoji"></div>
+        <div>
+          <div class="modal-title" id="modalName"></div>
+          <div class="modal-sub"  id="modalSub"></div>
+          <div class="modal-tags" id="modalTags"></div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
   </div>
 
   <script>
-    const colors = [
-      '#f0f0f0', '#ffd6d6', '#d6f5d6', '#d6e8ff',
-      '#fff5d6', '#f5d6ff', '#d6fff5', '#ffe0cc'
-    ];
-    let colorIndex = 0;
+    // ── DATA ──────────────────────────────────────────────────────────────────
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-    function changeColor() {
-      colorIndex = (colorIndex + 1) % colors.length;
-      document.body.style.backgroundColor = colors[colorIndex];
+    // Gradient backgrounds for card thumbnails (one per destination)
+    const GRADIENTS = [
+      'linear-gradient(135deg,#1e3a5f,#0891b2)',
+      'linear-gradient(135deg,#3b0764,#9333ea)',
+      'linear-gradient(135deg,#7f1d1d,#dc2626)',
+      'linear-gradient(135deg,#0c4a6e,#06b6d4)',
+      'linear-gradient(135deg,#713f12,#f59e0b)',
+      'linear-gradient(135deg,#064e3b,#10b981)',
+      'linear-gradient(135deg,#1e1b4b,#6366f1)',
+      'linear-gradient(135deg,#1c1917,#a8a29e)',
+      'linear-gradient(135deg,#7f1d1d,#f97316)',
+      'linear-gradient(135deg,#0f172a,#475569)',
+      'linear-gradient(135deg,#052e16,#16a34a)',
+      'linear-gradient(135deg,#164e63,#22d3ee)',
+    ];
+
+    const destinations = [
+      {
+        id:1, name:'Bali', country:'Indonesia', region:'Asia', emoji:'🌴',
+        desc:'Tropical paradise with lush rice terraces, ancient temples, and world-class surf.',
+        tags:['Beach','Culture','Wellness'],
+        temp: [29,29,29,29,28,27,27,27,27,28,29,29],
+        price:[3,3,3,3,2,3,4,4,3,2,2,4],
+        rain: ['h','h','h','m','l','l','l','l','l','m','m','h'],
+      },
+      {
+        id:2, name:'Paris', country:'France', region:'Europe', emoji:'🗼',
+        desc:'The City of Light: world-class art, café culture, and that iconic iron tower.',
+        tags:['Culture','Food','Romance'],
+        temp: [5,6,10,13,17,21,23,23,20,15,9,5],
+        price:[3,3,3,3,4,5,5,5,4,3,3,4],
+        rain: ['m','m','m','m','m','m','l','l','m','m','m','m'],
+      },
+      {
+        id:3, name:'Tokyo', country:'Japan', region:'Asia', emoji:'⛩️',
+        desc:'Neon-lit megacity blending ancient shrines, cutting-edge tech, and phenomenal food.',
+        tags:['Culture','Food','Urban'],
+        temp: [6,7,11,16,20,24,28,30,26,20,14,8],
+        price:[3,3,5,4,3,3,3,3,3,3,3,4],
+        rain: ['l','l','m','m','m','h','h','l','h','m','m','l'],
+      },
+      {
+        id:4, name:'Maldives', country:'Maldives', region:'Asia', emoji:'🐠',
+        desc:'Overwater bungalows, crystalline lagoons, and some of the best snorkelling on Earth.',
+        tags:['Beach','Luxury','Diving'],
+        temp: [29,29,30,30,30,29,29,28,29,29,29,29],
+        price:[5,5,4,3,2,2,2,2,3,3,4,5],
+        rain: ['l','l','l','m','m','h','h','h','h','m','m','l'],
+      },
+      {
+        id:5, name:'Barcelona', country:'Spain', region:'Europe', emoji:'🏖️',
+        desc:'Gaudí\'s surreal architecture, vibrant nightlife, and a beach right in the city.',
+        tags:['Beach','Architecture','Nightlife'],
+        temp: [10,11,14,17,21,25,28,28,25,20,14,11],
+        price:[2,2,3,3,4,5,5,5,4,3,2,2],
+        rain: ['m','m','m','l','l','l','l','l','m','m','m','m'],
+      },
+      {
+        id:6, name:'Bangkok', country:'Thailand', region:'Asia', emoji:'🛕',
+        desc:'Street food heaven with glittering temples, hectic markets, and great-value luxury.',
+        tags:['Culture','Food','Budget'],
+        temp: [28,30,33,35,33,32,31,31,31,30,28,27],
+        price:[3,3,3,4,2,2,2,2,2,3,3,4],
+        rain: ['l','l','l','m','h','h','h','h','h','h','m','l'],
+      },
+      {
+        id:7, name:'New York', country:'USA', region:'Americas', emoji:'🗽',
+        desc:'The city that never sleeps: world-class museums, Broadway, and an iconic skyline.',
+        tags:['Urban','Culture','Food'],
+        temp: [1,2,7,13,19,25,28,27,23,16,10,3],
+        price:[3,3,3,3,4,4,5,5,4,4,4,5],
+        rain: ['m','m','m','m','m','m','m','m','m','m','m','m'],
+      },
+      {
+        id:8, name:'Sydney', country:'Australia', region:'Oceania', emoji:'🦘',
+        desc:'Iconic harbour, golden beaches, and a laid-back lifestyle under the Southern Cross.',
+        tags:['Beach','Urban','Nature'],
+        temp: [24,24,22,19,16,13,12,13,15,18,21,23],
+        price:[5,5,4,3,2,2,2,2,2,3,4,5],
+        rain: ['m','m','m','m','m','l','l','l','l','l','m','m'],
+      },
+      {
+        id:9, name:'Rome', country:'Italy', region:'Europe', emoji:'🏛️',
+        desc:'Two thousand years of history on every corner, plus the world\'s best pasta.',
+        tags:['History','Food','Culture'],
+        temp: [8,9,12,16,20,26,29,29,25,19,13,8],
+        price:[3,3,3,4,4,5,5,5,4,3,3,3],
+        rain: ['m','m','m','l','l','l','l','l','l','m','m','m'],
+      },
+      {
+        id:10, name:'Iceland', country:'Iceland', region:'Europe', emoji:'🌋',
+        desc:'Northern Lights, geysers, glacier hikes, and the magical midnight sun.',
+        tags:['Nature','Adventure','Unique'],
+        temp: [-1,0,1,4,8,11,12,12,10,5,2,0],
+        price:[3,3,3,3,4,5,5,5,4,3,3,3],
+        rain: ['m','m','m','m','m','l','l','l','m','m','m','m'],
+      },
+      {
+        id:11, name:'Cape Town', country:'South Africa', region:'Africa', emoji:'🌍',
+        desc:'Dramatic Table Mountain, stunning beaches, world-class wine, and rich wildlife.',
+        tags:['Nature','Beach','Wine'],
+        temp: [24,24,23,20,17,15,14,15,16,18,21,23],
+        price:[5,5,4,3,2,2,2,2,2,3,4,4],
+        rain: ['l','l','l','l','m','h','h','h','m','m','l','l'],
+      },
+      {
+        id:12, name:'Cancun', country:'Mexico', region:'Americas', emoji:'🌮',
+        desc:'Caribbean turquoise waters, ancient Mayan ruins, and all-inclusive resorts.',
+        tags:['Beach','History','Nightlife'],
+        temp: [24,25,27,29,30,31,32,32,31,28,26,24],
+        price:[4,3,3,3,3,3,4,4,3,3,3,5],
+        rain: ['l','l','l','l','m','h','h','h','h','m','l','l'],
+      },
+    ];
+
+    // ── HELPERS ───────────────────────────────────────────────────────────────
+    function tempColor(t) {
+      if (t <= 0)  return '#93c5fd';
+      if (t <= 10) return '#6ee7b7';
+      if (t <= 18) return '#86efac';
+      if (t <= 24) return '#fde68a';
+      if (t <= 30) return '#fb923c';
+      return '#f87171';
     }
+
+    function priceStr(p) { return '$'.repeat(p); }
+
+    // Sweet spot: good value (price ≤ 3) AND not heavy rain
+    function sweetIdxs(dest) {
+      return dest.price.reduce((acc, p, i) => {
+        if (p <= 3 && dest.rain[i] !== 'h') acc.add(i);
+        return acc;
+      }, new Set());
+    }
+
+    // ── STATE ─────────────────────────────────────────────────────────────────
+    let activeRegion = 'All';
+
+    // ── RENDER CARDS ──────────────────────────────────────────────────────────
+    function renderCards() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const grid = document.getElementById('cardGrid');
+
+      const visible = destinations.filter(d => {
+        const regionOk = activeRegion === 'All' || d.region === activeRegion;
+        const searchOk = !q ||
+          d.name.toLowerCase().includes(q) ||
+          d.country.toLowerCase().includes(q) ||
+          d.region.toLowerCase().includes(q) ||
+          d.tags.some(t => t.toLowerCase().includes(q));
+        return regionOk && searchOk;
+      });
+
+      if (!visible.length) {
+        grid.innerHTML = '<div class="no-results">No destinations found. Try a different search.</div>';
+        return;
+      }
+
+      grid.innerHTML = visible.map((d, idx) => {
+        const sw = sweetIdxs(d);
+        const sweetMonths = MONTHS.filter((_, i) => sw.has(i));
+        const pills = sweetMonths.length
+          ? sweetMonths.slice(0, 5).map(m => `<span class="sweet-pill">${m}</span>`).join('')
+          : `<span class="sweet-pill" style="background:#fef9c3;color:#a16207">Shoulder season</span>`;
+
+        return `
+          <div class="card" onclick="openModal(${d.id})" style="--thumb-bg:${GRADIENTS[idx % GRADIENTS.length]}">
+            <div class="card-thumb" style="background:${GRADIENTS[idx % GRADIENTS.length]}">${d.emoji}</div>
+            <div class="card-body">
+              <div class="card-location">${d.country} &middot; ${d.region}</div>
+              <div class="card-name">${d.name}</div>
+              <div class="card-desc">${d.desc}</div>
+              <div class="tags">${d.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+              <div class="card-sweet">
+                <span class="card-sweet-label">🌟 Best months</span>
+                ${pills}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ── MODAL ─────────────────────────────────────────────────────────────────
+    function openModal(id) {
+      const d = destinations.find(x => x.id === id);
+      if (!d) return;
+
+      document.getElementById('modalEmoji').textContent = d.emoji;
+      document.getElementById('modalName').textContent  = d.name;
+      document.getElementById('modalSub').textContent   = `${d.country} · ${d.region}`;
+      document.getElementById('modalTags').innerHTML    = d.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+
+      const sw  = sweetIdxs(d);
+      const sweetNames = MONTHS.filter((_, i) => sw.has(i));
+
+      // Temperature chart
+      const maxT = Math.max(...d.temp), minT = Math.min(...d.temp);
+      const rng  = maxT - minT || 1;
+      const bars = d.temp.map((t, i) => {
+        const h   = 15 + Math.round(((t - minT) / rng) * 82);
+        const col = tempColor(t);
+        const cls = sw.has(i) ? 'bar is-sweet' : 'bar';
+        return `<div class="bar-col">
+          <div class="bar-val">${t}°</div>
+          <div class="${cls}" style="height:${h}%;background:${col}"></div>
+        </div>`;
+      }).join('');
+
+      // Month labels row
+      const mLabels = MONTHS.map(m => `<div class="month-abbr">${m}</div>`).join('');
+
+      // Price row
+      const priceRow = d.price.map((p, i) => {
+        const cls = sw.has(i) ? 'price-label is-sweet' : 'price-label';
+        return `<div class="month-cell"><div class="${cls}">${priceStr(p)}</div></div>`;
+      }).join('');
+
+      // Rain row
+      const rainIcon = { l:'☀️', m:'🌤️', h:'🌧️' };
+      const rainRow  = d.rain.map(r => `<div class="month-cell"><span class="rain-icon">${rainIcon[r]}</span></div>`).join('');
+
+      // Sweet spot box
+      const sweetBox = sweetNames.length
+        ? `<div class="sweet-box">
+            <h3>🌟 Weather Sweet Spots</h3>
+            <div class="sweet-pills">${sweetNames.map(m => `<span class="sweet-badge">${m}</span>`).join('')}</div>
+            <div class="sweet-note">Best combination of lower prices and minimal rainfall. Green-outlined bars above mark these months.</div>
+          </div>`
+        : `<div class="warn-box">
+            <h3>⚠️ Peak &amp; Rain Often Overlap</h3>
+            <p>High season aligns with best weather here. Travel in shoulder months for better value — check conditions carefully.</p>
+          </div>`;
+
+      document.getElementById('modalBody').innerHTML = `
+        ${sweetBox}
+
+        <div style="margin-bottom:1.75rem">
+          <div class="section-label">Monthly Average Temperature</div>
+          <div class="temp-chart">${bars}</div>
+          <div class="month-row">${mLabels}</div>
+
+          <div class="month-row" style="margin-top:1rem">
+            <div style="flex:0 0 3.5rem;font-size:0.65rem;color:var(--muted);font-weight:600;align-self:center">Price</div>
+            ${priceRow}
+          </div>
+
+          <div class="month-row" style="margin-top:0.4rem">
+            <div style="flex:0 0 3.5rem;font-size:0.65rem;color:var(--muted);font-weight:600;align-self:center">Rain</div>
+            ${rainRow}
+          </div>
+
+          <div class="legend">
+            <div class="legend-item"><div class="legend-swatch" style="background:#93c5fd"></div>≤0°C</div>
+            <div class="legend-item"><div class="legend-swatch" style="background:#6ee7b7"></div>≤10°C</div>
+            <div class="legend-item"><div class="legend-swatch" style="background:#86efac"></div>≤18°C</div>
+            <div class="legend-item"><div class="legend-swatch" style="background:#fde68a"></div>≤24°C</div>
+            <div class="legend-item"><div class="legend-swatch" style="background:#fb923c"></div>≤30°C</div>
+            <div class="legend-item"><div class="legend-swatch" style="background:#f87171"></div>&gt;30°C</div>
+            <div class="legend-item"><div class="legend-sweet"></div>Sweet spot month</div>
+          </div>
+        </div>
+
+        <div style="background:#f8fafc;border-radius:10px;padding:1rem 1.1rem">
+          <p style="font-size:0.85rem;color:var(--muted);line-height:1.65">${d.desc}</p>
+        </div>`;
+
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ── REGION FILTER ─────────────────────────────────────────────────────────
+    function setFilter(btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeRegion = btn.dataset.region;
+      renderCards();
+    }
+
+    // ── BACKGROUND COLOUR ─────────────────────────────────────────────────────
+    const bgColors = ['#f1f5f9','#fce7f3','#dcfce7','#dbeafe','#fef9c3','#ede9fe','#ccfbf1','#fee2e2'];
+    let bgIdx = 0;
+    function changeColor() {
+      bgIdx = (bgIdx + 1) % bgColors.length;
+      document.body.style.backgroundColor = bgColors[bgIdx];
+    }
+
+    // ── INIT ──────────────────────────────────────────────────────────────────
+    renderCards();
   </script>
 </body>
 </html>
