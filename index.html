@@ -28,31 +28,6 @@
       transition: background-color 0.4s ease;
     }
 
-    /* ── SITE HEADER ── */
-    .site-header {
-      background: #0f172a;
-      padding: 0.9rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .site-title { color: #e2e8f0; font-size: 1rem; font-weight: 600; }
-    .hdr-btn {
-      padding: 0.35rem 0.9rem;
-      background: rgba(255,255,255,0.1);
-      color: #cbd5e1;
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-family: inherit;
-      transition: background 0.15s;
-    }
-    .hdr-btn:hover { background: rgba(255,255,255,0.18); }
-
     /* ── APP ROOT ── */
     #te-root {
       max-width: 680px;
@@ -106,11 +81,6 @@
   </style>
 </head>
 <body>
-
-  <header class="site-header">
-    <span class="site-title">✈ Jack's Sandbox</span>
-    <button class="hdr-btn" onclick="changeColor()">Change Background</button>
-  </header>
 
   <div id="te-root"></div>
 
